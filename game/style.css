@@ -1,0 +1,32 @@
+/* Moonhook Harbor page shell: the canvas is a logical 1440x800 stage that
+   scales to fit the window while keeping its aspect ratio, letterboxed on a
+   deep-harbour backdrop. All game UI is drawn inside the canvas. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: radial-gradient(120% 120% at 50% 0%, #173a5e 0%, #0a1e36 62%, #061426 100%);
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+#stage {
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+#game {
+  width: min(100vw, calc(100vh * 1440 / 800));
+  height: auto;
+  aspect-ratio: 1440 / 800;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
